@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Sense New Delhi Map</title>
+    <!-- Load Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Load Leaflet CSS (MANDATORY for map rendering) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    <style>
+        /* CRITICAL: The map container MUST have a defined height */
+        #map {
+            width: 100%;
+            /* Make the map take up most of the viewport height below the header */
+            height: calc(100vh - 80px); 
+            border-radius: 0.75rem; /* Rounded corners for aesthetics */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="mb-6">
+        <h1 class="text-3xl font-extrabold text-blue-800">New Delhi Environmental Navigator</h1>
+        <p class="text-gray-600">Interactive map view for visualizing environmental data layers (e.g., pollution, waste infrastructure).</p>
+    </header>
+
+    <!-- Map Container -->
+    <div id="map" class="map-container">
+        <!-- The map will be initialized here by JavaScript -->
+    </div>
+
+    <!-- Load Leaflet JavaScript (MANDATORY for map functionality) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+    <!-- Custom Map Initialization Script -->
+    <script>
+        // 1. Define the coordinates for New Delhi (approximate center)
+        const NEW_DELHI_COORDS = [28.6139, 77.2090];
+        const INITIAL_ZOOM = 13; // Good starting zoom level for a city view
+
+        // 2. Initialize the map
+        // L.map('map') creates a map object in the HTML element with id="map"
+        const map = L.map('map').setView(NEW_DELHI_COORDS, INITIAL_ZOOM);
+
+        // 3. Add the OpenStreetMap tile layer
+        // This is what actually provides the map imagery
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap contributors | Data via Eco-Sense',
+            // Increase the max zoom to allow closer inspection of neighborhoods
+        }).addTo(map);
+
+        // 4. Add a simple marker to highlight the general area of New Delhi
+        L.marker(NEW_DELHI_COORDS).addTo(map)
+            .bindPopup('<b>New Delhi, India</b><br>Center of visualization.')
+            .openPopup(); // Open the popup automatically on load
+
+        // 5. Example: Adding a fictional "Pollution Sensor" marker
+        const sensorLocation = [28.6300, 77.2200]; // Near Connaught Place
+        L.circle(sensorLocation, {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.5,
+            radius: 500 // Radius in meters
+        }).addTo(map).bindPopup("Air Quality Sensor: High $PM_{2.5}$ detected.");
+
+        // 6. Responsive design check (Leaflet handles most of this, but it's good practice)
+        window.addEventListener('resize', () => {
+            map.invalidateSize();
+        });
+
+    </script>
+</body>
+</html>
